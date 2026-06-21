@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Drive - Trabalho Escolar</title> <!-- Disfarce perfeito para o professor -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: url('https://unsplash.com') no-repeat center center/cover; }
+        
+        /* Área de trabalho */
+        #desktop { width: 100%; height: calc(100% - 48px); position: relative; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .icon { width: 80px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .icon:hover { background: rgba(255, 255, 255, 0.2); }
+        .icon img { width: 45px; height: 45px; margin-bottom: 5px; }
+        .icon span { color: white; font-size: 12px; text-shadow: 1px 1px 3px black; font-weight: 500; }
+
+        /* Barra de Tarefas inferior estilo ChromeOS */
+        #taskbar { width: 100%; height: 48px; background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(10px); position: absolute; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; z-index: 9999; }
+        .launcher-btn { width: 36px; height: 36px; background: white; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .system-tray { color: white; font-size: 13px; font-weight: 500; }
+
+        /* Janela do Jogo / Navegador Embutido */
+        .window { width: 80%; height: 80%; background: #202124; position: absolute; top: 10%; left: 10%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; flex-direction: column; overflow: hidden; resize: both; }
+        .window-header { width: 100%; height: 40px; background: #2f3032; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; cursor: move; color: white; }
+        .close-btn { background: #ff5f56; border: none; width: 12px; height: 12px; border-radius: 50%; cursor: pointer; }
+        .window-content { flex: 1; width: 100%; height: 100%; background: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Área de trabalho com os aplicativos de jogos -->
+    <div id="desktop">
+        <!-- Ícone do Jogo 1 (Exemplo: Minecraft Clássico Open Source) -->
+        <div class="icon" onclick="openGame('https://minecraft.net')">
+            <img src="https://flaticon.com" alt="Game">
+            <span>Minecraft</span>
+        </div>
+
+        <!-- Ícone do Jogo 2 (Emulador / Sala de Jogos Retro) -->
+        <div class="icon" onclick="openGame('https://retrogames.cc')">
+            <img src="https://flaticon.com" alt="Game">
+            <span>Super Mario</span>
+        </div>
+    </div>
+
+    <!-- Janela Invisível que vai abrir os jogos via Iframe -->
+    <div id="gameWindow" class="window">
+        <div class="window-header">
+            <span style="font-size: 14px; font-weight: 500;">Área de Estudos Interativa</span>
+            <button class="close-btn" onclick="closeGame()"></button>
+        </div>
+        <!-- É aqui dentro que a mágica do jogo acontece sem mudar de site -->
+        <iframe id="gameFrame" class="window-content" src=""></iframe>
+    </div>
+
+    <!-- Barra de Tarefas -->
+    <div id="taskbar">
+        <button class="launcher-btn">🌀</button>
+        <div class="system-tray" id="clock">17:30</div>
+    </div>
+
+    <script>
+        // Funções mecânicas para abrir e fechar as janelas de jogos
+        function openGame(url) {
+            document.getElementById('gameFrame').src = url;
+            document.getElementById('gameWindow').style.display = 'flex';
+        }
+        function closeGame() {
+            document.getElementById('gameWindow').style.display = 'none';
+            document.getElementById('gameFrame').src = '';
+        }
+        // Relógio básico simulado
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+        }, 1000);
+    </script>
+</body>
+</html>
